@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Campus Dashboard</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* Light Theme */
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f1f5f9;
+            --card-bg: white;
+            --text-color: #222;
+            --border-color: #ccc;
+            --shadow: 0 2px 5px #00000020;
+            --spacing: 15px;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary-color: #60a5fa;
+            --bg-color: #172033;
+            --card-bg: #263449;
+            --text-color: white;
+            --border-color: #526078;
+            --shadow: 0 2px 5px #00000050;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial;
+            margin: 0;
+            padding: var(--spacing);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 8px;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            margin-top: 20px;
+            container-type: inline-size;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        /* Card Design */
+        .card {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, background-color 0.3s;
+            animation: appear 0.7s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* HAS Selector */
+        .card:has(.important) {
+            border: 2px solid var(--primary-color);
+        }
+
+        /* Container Query */
+        @container (min-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Entrance Animation */
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile and Tablet */
+        @media (max-width: 500px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none;
+                transition: none;
+                scroll-behavior: auto;
+            }
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>KL University</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Events</a>
+            <a href="#">Clubs</a>
+            <a href="#">Services</a>
+        </nav>
+
+        <button onclick="changeTheme()">Change Theme</button>
+    </header>
+
+    <main>
+
+        <section class="dashboard">
+
+            <h2>Smart Campus Dashboard</h2>
+            <p>Welcome to the University Campus Portal</p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Campus Events</h3>
+                    <p>Upcoming campus events and programs.</p>
+                    <p>Annual Day - 15 December</p>
+                </div>
+
+                <div class="card">
+                    <h3>Student Clubs</h3>
+                    <p>Join different student clubs and activities.</p>
+                    <p>Music Club, Coding Club, Sports Club</p>
+                </div>
+
+                <div class="card">
+                    <h3>Announcements</h3>
+                    <p class="important">Important Notice</p>
+                    <p>Semester examination schedule released.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Campus Services</h3>
+                    <p>Find useful campus services.</p>
+                    <p>Library, Transport, Canteen and Hostel</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Campus Dashboard - KL University</p>
+    </footer>
+
+    <script>
+
+        function changeTheme() {
+
+            let page = document.body;
+
+            if (page.getAttribute("data-theme") == "dark") {
+                page.setAttribute("data-theme", "light");
+            }
+            else {
+                page.setAttribute("data-theme", "dark");
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

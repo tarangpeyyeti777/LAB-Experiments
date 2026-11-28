@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Website</title>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        header, nav, section, article, aside, footer {
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        nav a {
+            margin-right: 15px;
+        }
+
+        input, select, textarea {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>City Care Hospital</h1>
+        <p>Your Health, Our Priority</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Appointment</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <section id="services">
+            <h2>Our Services</h2>
+
+            <article>
+                <h3>Cardiology</h3>
+                <p>Heart care and treatment.</p>
+            </article>
+
+            <article>
+                <h3>Neurology</h3>
+                <p>Treatment for nervous system problems.</p>
+            </article>
+
+            <article>
+                <h3>Orthopedics</h3>
+                <p>Bone and joint treatment.</p>
+            </article>
+        </section>
+
+        <section id="doctors">
+            <h2>Our Doctors</h2>
+
+            <article>
+                <h3>Dr. Ravi Kumar</h3>
+                <p>Cardiologist</p>
+            </article>
+
+            <article>
+                <h3>Dr. Priya Sharma</h3>
+                <p>Neurologist</p>
+            </article>
+        </section>
+
+        <aside>
+            <h2>Information</h2>
+            <p>Please book your appointment before visiting.</p>
+        </aside>
+
+        <section id="appointment">
+            <h2>Patient Appointment Form</h2>
+
+            <form>
+
+                <label for="name">Patient Name:</label>
+                <input type="text" id="name" required>
+                <br>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <br>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone"
+                       pattern="[0-9]{10}" required>
+                <br>
+
+                <label for="department">Department:</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>Cardiology</option>
+                    <option>Neurology</option>
+                    <option>Orthopedics</option>
+                </select>
+                <br>
+
+                <label for="date">Appointment Date:</label>
+                <input type="date" id="date" required>
+                <br>
+
+                <label for="time">Appointment Time:</label>
+                <input type="time" id="time" required>
+                <br>
+
+                <p>Consultation Type:</p>
+
+                <input type="radio" id="offline" name="type" required>
+                <label for="offline">In-person</label>
+
+                <input type="radio" id="online" name="type">
+                <label for="online">Online</label>
+                <br>
+
+                <label for="message">Additional Information:</label>
+                <br>
+                <textarea id="message" rows="4" cols="30"></textarea>
+                <br>
+
+                <button type="submit">Book Appointment</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <h2>Contact Us</h2>
+        <p>Address: Hyderabad</p>
+        <p>Phone: 1234567890</p>
+        <p>Email: citycare@gmail.com</p>
+    </footer>
+
+</body>
+</html>

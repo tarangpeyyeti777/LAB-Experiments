@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Website</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 10px;
+        }
+
+        /* Header */
+        header {
+            border: 1px solid black;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            margin: 5px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .categories div {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        /* Restaurant boxes */
+        .restaurants {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            container-type: inline-size;
+        }
+
+        .box {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        .box:hover {
+            background-color: lightyellow;
+        }
+
+        /* Tablet */
+        @media (min-width: 600px) {
+            .restaurants {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 900px) {
+            .restaurants {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        /* Container query */
+        @container (min-width: 500px) {
+            .box {
+                padding: 20px;
+            }
+        }
+
+        footer {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Foodie</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Food</a>
+            <a href="#">Restaurants</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Food Categories</h2>
+
+            <div class="categories">
+                <div>Pizza</div>
+                <div>Burger</div>
+                <div>Biryani</div>
+                <div>Chinese</div>
+                <div>Desserts</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Restaurants</h2>
+
+            <div class="restaurants">
+
+                <div class="box">
+                    <h3>Pizza House</h3>
+                    <p>Pizza and Italian food</p>
+                    <p>Rating: 4.5</p>
+                </div>
+
+                <div class="box">
+                    <h3>Burger Point</h3>
+                    <p>Burgers and fries</p>
+                    <p>Rating: 4.2</p>
+                </div>
+
+                <div class="box">
+                    <h3>Biryani House</h3>
+                    <p>Biryani and Indian food</p>
+                    <p>Rating: 4.6</p>
+                </div>
+
+                <div class="box">
+                    <h3>Chinese Corner</h3>
+                    <p>Noodles and Chinese food</p>
+                    <p>Rating: 4.1</p>
+                </div>
+
+                <div class="box">
+                    <h3>Sweet Treats</h3>
+                    <p>Cakes and desserts</p>
+                    <p>Rating: 4.4</p>
+                </div>
+
+                <div class="box">
+                    <h3>Healthy Bowl</h3>
+                    <p>Salads and healthy food</p>
+                    <p>Rating: 4.3</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Foodie Website</p>
+    </footer>
+
+</body>
+</html>
